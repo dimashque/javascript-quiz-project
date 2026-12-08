@@ -11,4 +11,7 @@ class Question {
     }
 
     // 2. shuffleChoices()
-}
+} 
+
+console.log(Question)
+// a note
