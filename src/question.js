@@ -9,7 +9,7 @@ class Question {
         this.difficulty = difficulty
 
     }
-
+    // 2. shuffleChoices()
     shuffleChoices(){
         
         for(let i = this.choices.length - 1 ; i>= 0; i--){
@@ -24,8 +24,9 @@ class Question {
 
    
 
-    // 2. shuffleChoices()
+    
 } 
+
 
 
 
