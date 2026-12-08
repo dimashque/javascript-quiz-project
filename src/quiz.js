@@ -14,12 +14,43 @@ class Quiz {
 
     
     // 2. getQuestion()
+    getQuestion(){
+        return this.questions[this.currentQuestionIndex]
+    }
     
     // 3. moveToNextQuestion()
+    moveToNextQuestion(){
+        this.currentQuestionIndex +=1
+    }
 
     // 4. shuffleQuestions()
+    shuffleQuestions(){
+        
+        for(let i = this.questions.length - 1 ; i>= 0; i--){
+            let randomIndex = Math.floor(Math.random() * this.questions.length)
+            //TODO why is better with (i + 1) 
+            const temp = this.questions[i]
+            this.questions[i] = this.questions[randomIndex]
+            this.questions[randomIndex] = temp
+
+        }
+    }
 
     // 5. checkAnswer(answer)
+    checkAnswer(answer){
+        let currentQuestion = this.getQuestion()
+        if (currentQuestion.answer === answer){
+            this.correctAnswers++
+        }
+    }
 
     // 6. hasEnded()
+    hasEnded(){
+        if(this.currentQuestionIndex = this.questions.length){
+            return true
+        }
+        else if(this.currentQuestionIndex < this.questions.length){
+            return false
+        }
+    }
 }
