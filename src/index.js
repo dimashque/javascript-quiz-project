@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // End view elements
   const resultContainer = document.querySelector("#result");
-
+  const restartButton = document.querySelector("#restartButton");
 
   /************  SET VISIBILITY OF VIEWS  ************/
 
@@ -65,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /************  EVENT LISTENERS  ************/
 
   nextButton.addEventListener("click", nextButtonHandler);
+  restartButton.addEventListener("click", restartButtoneHandler);
 
 
 
@@ -188,8 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }  
 
 
-
-
   function showResults() {
 
     // YOUR CODE HERE:
@@ -202,6 +201,19 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // 3. Update the result container (div#result) inner text to show the number of correct answers out of total questions
     resultContainer.innerText = `You scored ${quiz.correctAnswers} out of ${quiz.questions.length} correct answers!`; // This value is hardcoded as a placeholder
+  }
+
+  function restartButtoneHandler(){
+    // hide the end view
+    endView.style.display = "none";
+    // show quiz view 
+    quizView.style.display = "block";
+
+    // reset quzi 
+    quiz.currentQuestionIndex = 0; 
+    quiz.correctAnswers = 0;
+    quiz.shuffleQuestions();
+    showQuestion();
   }
   
 });
