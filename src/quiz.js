@@ -1,6 +1,6 @@
-const { time } = require("three/tsl")
+//const { time } = require("three/tsl")
 
-class Quiz {
+export class Quiz {
     // YOUR CODE HERE:
     //
     // 1. constructor (questions, timeLimit, timeRemaining)
@@ -46,7 +46,7 @@ class Quiz {
 
     // 6. hasEnded()
     hasEnded(){
-        if(this.currentQuestionIndex = this.questions.length){
+        if(this.currentQuestionIndex >= this.questions.length){
             return true;
         }
         else if(this.currentQuestionIndex < this.questions.length){

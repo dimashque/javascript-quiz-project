@@ -1,3 +1,6 @@
+import { Question } from "./question.js";
+import { Quiz } from "./quiz.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   /************  HTML ELEMENTS  ************/
   // View divs
@@ -78,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   function showQuestion() {
+    console.log("showQuestion is running");
     // If the quiz has ended, show the results
     if (quiz.hasEnded()) {
       showResults();
@@ -130,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Hint 3: You can use the `element.appendChild()` method to append an element to the choices container.
       // Hint 4: You can use the `element.innerText` property to set the inner text of an element.
       question.choices.forEach(choice => {
+        console.log(choice);
         // Create input element
         let radioInput = document.createElement('input');
         // set input element type to radio
