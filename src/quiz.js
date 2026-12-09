@@ -65,4 +65,13 @@ class Quiz {
         );
         
     }
+
+    averageDifficulty(){
+
+        const diffcultySum = this.questions.reduce((sum, question) =>{
+            return sum + question.difficulty;
+        }, 0);
+
+        return diffcultySum / this.questions.length ;
+    }
 }
