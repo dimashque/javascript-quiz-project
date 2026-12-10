@@ -62,7 +62,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /************  TIMER  ************/
 
-  let timer;
+  let timer = setInterval(countDown, 1000)
+
+  function countDown(){
+
+    quiz.timeRemaining -= 1
+    let minutes = Math.floor(quiz.timeRemaining / 60).toString().padStart(2, "0");
+    let seconds = (quiz.timeRemaining % 60).toString().padStart(2, "0");
+    timeRemainingContainer.innerText = `${minutes}:${seconds}`;
+    if (quiz.timeRemaining <= 0 ){
+        showResults()
+    }
+  }
 
 
   /************  EVENT LISTENERS  ************/
@@ -206,7 +217,13 @@ document.addEventListener("DOMContentLoaded", () => {
     endView.style.display = "flex";
     
     // 3. Update the result container (div#result) inner text to show the number of correct answers out of total questions
-    resultContainer.innerText = `You scored ${quiz.correctAnswers} out of ${quiz.questions.length} correct answers!`; // This value is hardcoded as a placeholder
+    resultContainer.innerText = `You scored ${quiz.correctAnswers} out of ${quiz.questions.length} correct answers!`;
+     // This value is hardcoded as a placeholder
+    clearInterval(timer)
+    let minutes = Math.floor(quiz.timeRemaining / 60).toString().padStart(2, "0");
+    let seconds = (quiz.timeRemaining % 60).toString().padStart(2, "0");
+    timeRemainingContainer.innerText = `${minutes}:${seconds}`;
+    timer = setInterval(countDown, 1000)
   }
 
   function restartButtoneHandler(){
@@ -219,7 +236,9 @@ document.addEventListener("DOMContentLoaded", () => {
     quiz.currentQuestionIndex = 0; 
     quiz.correctAnswers = 0;
     quiz.shuffleQuestions();
+    quiz.timeRemaining = 120;
     showQuestion();
+
   }
   
 });
