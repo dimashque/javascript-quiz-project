@@ -109,7 +109,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. Update the green progress bar
     // Update the green progress bar (div#progressBar) width so that it shows the percentage of questions answered
     const progress = (quiz.currentQuestionIndex * 100) / quiz.questions.length;
-    progressBar.style.width = `${progress}%`; // This value is hardcoded as a placeholder
+    progressBar.style.width = `${progress}%`;
+     
 
 
 
